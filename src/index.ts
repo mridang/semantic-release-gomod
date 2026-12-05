@@ -210,4 +210,6 @@ export async function publish(
   logger.log('Tagged %d module(s) at v%s.', modules.length, version);
 }
 
+export type { GomodPluginConfig } from './plugin-config.js';
+
 export default { verifyConditions, prepare, publish } as const;
