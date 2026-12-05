@@ -64,7 +64,7 @@ async function exists(file: string): Promise<boolean> {
 export async function verifyConditions(
   pluginConfig: GomodPluginConfig,
   context: VerifyConditionsContext,
-  runner: Runner = run,
+  program: Runner = run,
   strict?: boolean,
 ): Promise<void> {
   const { logger } = context;
@@ -80,7 +80,7 @@ export async function verifyConditions(
     );
   }
 
-  const repository = GitRepository.open({ cwd, run: runner });
+  const repository = GitRepository.open({ cwd, run: program });
   await repository.version();
 
   const submodules = await GoModule.discover(cwd, config.modules, logger);
@@ -116,7 +116,7 @@ export async function prepare(
   pluginConfig: GomodPluginConfig,
   context: PrepareContext,
   dryRun: boolean,
-  runner: Runner = run,
+  program: Runner = run,
 ): Promise<void> {
   const {
     logger,
@@ -125,15 +125,15 @@ export async function prepare(
   const cwd = cwdOf(context);
   const config = resolveConfig(pluginConfig);
 
-  const root = GoModule.open(path.join(cwd, 'go.mod'), { run: runner });
+  const root = GoModule.open(path.join(cwd, 'go.mod'), { run: program });
   const rootModule = await root.modulePath();
   logger.log('Root module: %s', rootModule);
 
   const submodules = await GoModule.discover(cwd, config.modules, QUIET, {
-    run: runner,
+    run: program,
   });
   // Stop before any file is rewritten if a tag cannot be created later.
-  const repository = GitRepository.open({ cwd, run: runner });
+  const repository = GitRepository.open({ cwd, run: program });
   await Release.plan(
     repository,
     [root, ...submodules].map((module) =>
@@ -189,7 +189,7 @@ export async function prepare(
 async function publish(
   pluginConfig: GomodPluginConfig,
   context: PublishContext,
-  runner: Runner = run,
+  program: Runner = run,
 ): Promise<void> {
   const {
     logger,
@@ -201,7 +201,7 @@ async function publish(
   const submodules = await GoModule.discover(cwd, config.modules, QUIET);
   const modules = [GoModule.open(path.join(cwd, 'go.mod')), ...submodules];
   // Validate every tag before the first one is created or pushed.
-  const repository = GitRepository.open({ cwd, run: runner });
+  const repository = GitRepository.open({ cwd, run: program });
   const release = await Release.plan(
     repository,
     modules.map((module) => repository.tag(module.tagName(cwd, version))),
