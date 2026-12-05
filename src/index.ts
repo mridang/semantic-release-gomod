@@ -186,7 +186,7 @@ export async function prepare(
  * @example
  * await publish({ pushTags: true }, context);
  */
-export async function publish(
+async function publish(
   pluginConfig: GomodPluginConfig,
   context: PublishContext,
   runner: Runner = run,
