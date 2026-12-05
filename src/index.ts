@@ -114,6 +114,7 @@ export async function verifyConditions(
 export async function prepare(
   pluginConfig: GomodPluginConfig,
   context: PrepareContext,
+  dryRun: boolean,
   runner: Runner = run,
 ): Promise<void> {
   const {
