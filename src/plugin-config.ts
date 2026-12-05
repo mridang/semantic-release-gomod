@@ -41,6 +41,7 @@ export interface GomodPluginConfig extends Config {
    * Defaults to true.
    */
   readonly pushTags?: boolean;
+  readonly verbosity?: 'quiet' | 'normal';
 }
 
 /**
