@@ -40,7 +40,7 @@ export interface GomodPluginConfig extends Config {
    * creating them locally. Set to false to create tags locally only.
    * Defaults to true.
    */
-  readonly pushTags?: boolean;
+  readonly pushTags: boolean;
   readonly verbosity?: 'quiet' | 'verbose';
 }
 
