@@ -26,7 +26,7 @@ export interface GomodPluginConfig extends Config {
    * go.mod file except the root-level one as a submodule.
    * @example ["assert/**\/go.mod", "env/**\/go.mod"]
    */
-  readonly modules?: string | readonly string[];
+  readonly modules?: readonly string[];
 
   /**
    * Skip running `go mod tidy` in each submodule directory after
