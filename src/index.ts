@@ -169,7 +169,7 @@ export async function prepare(
 }
 
 /**
- * Create and push a git tag for every module in the repository,
+ * Creates and pushes a git tag for every module in the repository,
  * including the root module.
  *
  * Semantic-release creates the root tag (`vX.Y.Z`) before calling
