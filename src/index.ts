@@ -212,4 +212,6 @@ export async function publish(
 
 export type { GomodPluginConfig } from './plugin-config.js';
 
+export type { ResolvedConfig } from './plugin-config.js';
+
 export default { verifyConditions, publish } as const;
