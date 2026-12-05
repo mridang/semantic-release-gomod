@@ -33,7 +33,7 @@ export interface GomodPluginConfig extends Config {
    * pinning the require version. Useful when Go is not available in
    * the CI environment or for debugging. Defaults to false.
    */
-  readonly skipGoModTidy?: boolean;
+  readonly skipGoModTidy?: boolean | string;
 
   /**
    * Push the created submodule tags to the remote origin after
