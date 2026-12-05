@@ -65,6 +65,7 @@ export async function verifyConditions(
   pluginConfig: GomodPluginConfig,
   context: VerifyConditionsContext,
   runner: Runner = run,
+  strict?: boolean,
 ): Promise<void> {
   const { logger } = context;
   const cwd = cwdOf(context);
