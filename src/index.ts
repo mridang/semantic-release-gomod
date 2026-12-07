@@ -21,6 +21,18 @@ import type {
   VerifyConditionsContext,
 } from 'semantic-release';
 
+export type { GomodPluginConfig } from './plugin-config.js';
+export type {
+  AddChannelContext,
+  AnalyzeCommitsContext,
+  BaseContext,
+  PrepareContext,
+  PublishContext,
+  VerifyConditionsContext,
+  VerifyReleaseContext,
+} from 'semantic-release';
+export type { ExecOptions, Runner } from './utils/exec.js';
+
 /**
  * A logger that says nothing. Skipped directories and empty patterns are
  * reported once, by `verifyConditions`, not again by every later step.
@@ -56,7 +68,7 @@ async function exists(file: string): Promise<boolean> {
  * @param context - The semantic-release context.
  * @param runner - Program runner (injectable for testing).
  * @throws SemanticReleaseError `EMISSINGGOMOD` when the root go.mod is missing.
- * @rejects SemanticReleaseError `EMISSINGGOMOD` when the root go.mod is missing,
+ * @throws SemanticReleaseError `EMISSINGGOMOD` when the root go.mod is missing,
  * or when git or a module tag is unusable.
  * @example
  * await verifyConditions({ modules: 'assert/**\/go.mod' }, context);
@@ -107,7 +119,7 @@ export async function verifyConditions(
  * @param context - The semantic-release context.
  * @param runner - Program runner (injectable for testing).
  * @throws SemanticReleaseError `ETAGMISMATCH` or `EINVALIDTAG` when a tag is unusable.
- * @rejects SemanticReleaseError `ETAGMISMATCH` or `EINVALIDTAG` when a tag is unusable.
+ * @throws SemanticReleaseError `ETAGMISMATCH` or `EINVALIDTAG` when a tag is unusable.
  * @example
  * await prepare({ skipGoModTidy: true }, context);
  */
@@ -179,7 +191,7 @@ export async function prepare(
  * @param context - The semantic-release context.
  * @param runner - Program runner (injectable for testing).
  * @throws SemanticReleaseError `ETAGMISMATCH` or `EINVALIDTAG` when a tag is unusable.
- * @rejects SemanticReleaseError `ETAGMISMATCH` or `EINVALIDTAG` when a tag is unusable,
+ * @throws SemanticReleaseError `ETAGMISMATCH` or `EINVALIDTAG` when a tag is unusable,
  * or when git fails to create or push a tag.
  * @example
  * await publish({ pushTags: true }, context);

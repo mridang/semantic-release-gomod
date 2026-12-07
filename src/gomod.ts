@@ -405,7 +405,7 @@ export class GoModule {
    * The module's import path, e.g. `github.com/mridang/wilhelm`.
    * @returns The path of its `module` declaration.
    * @throws Error if the file has no readable `module` declaration.
-   * @rejects Error if the file has no readable `module` declaration, or the
+   * @throws Error if the file has no readable `module` declaration, or the
    * file cannot be read.
    * @example
    * const importPath = await GoModule.open('/repo/go.mod').modulePath();
@@ -463,7 +463,7 @@ export class GoModule {
    * @param rootModule - The root module's import path.
    * @param version - The new version without a leading `v`.
    * @returns This module.
-   * @rejects Error when the file cannot be read or written.
+   * @throws Error when the file cannot be read or written.
    * @example
    * await GoModule.open('/repo/assert/go.mod').pin('github.com/acme/repo', '1.2.3');
    */
@@ -510,7 +510,7 @@ export class GoModule {
    * Run `go mod tidy` in the module's directory.
    * @returns This module.
    * @throws Whatever `go` failed with, for the caller to report.
-   * @rejects Whatever `go` failed with, for the caller to report.
+   * @throws Whatever `go` failed with, for the caller to report.
    * @example
    * await GoModule.open('/repo/assert/go.mod').tidy();
    */

@@ -60,7 +60,7 @@ export class Tag {
    * @returns The commit hash, or undefined when the tag does not exist.
    * @throws Whatever git failed with, unless it only answered "missing"
    * (exit status 1), so a git that could not run is not mistaken for "no".
-   * @rejects Whatever git failed with, unless it only answered "missing".
+   * @throws Whatever git failed with, unless it only answered "missing".
    * @example
    * const commit = await repository.tag('v1.2.3').commit();
    * if (commit === undefined) console.log('The tag has not been created yet.');
@@ -87,7 +87,7 @@ export class Tag {
    * @returns True when `git check-ref-format` accepts `refs/tags/<name>`.
    * @throws Whatever git failed with, unless it only answered "invalid" (exit
    * status 1).
-   * @rejects Whatever git failed with, unless it only answered "invalid".
+   * @throws Whatever git failed with, unless it only answered "invalid".
    * @example
    * const accepted = await repository.tag('assert/v1.2.3').isValid(); // true
    */
@@ -169,7 +169,7 @@ export class GitRepository {
    * Check that git can be run.
    * @returns The version line git printed.
    * @throws SemanticReleaseError `ENOGIT` when git cannot be run.
-   * @rejects SemanticReleaseError `ENOGIT` when git cannot be run.
+   * @throws SemanticReleaseError `ENOGIT` when git cannot be run.
    * @example
    * const line = await repository.version(); // 'git version 2.45.0'
    */

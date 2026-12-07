@@ -69,7 +69,7 @@ export class Release {
    * tag, a later failure leaves a half published release.
    * @param tags - Every tag the release will create.
    * @throws SemanticReleaseError `EINVALIDTAG` listing every refused name.
-   * @rejects SemanticReleaseError `EINVALIDTAG` listing every refused name.
+   * @throws SemanticReleaseError `EINVALIDTAG` listing every refused name.
    * @example
    * await Release.check([repository.tag('assert/v1.2.3')]);
    */
@@ -96,7 +96,7 @@ export class Release {
    * @param push - Whether the tags will be pushed, so the remote is read.
    * @returns The release, ready to publish.
    * @throws SemanticReleaseError `EINVALIDTAG` or `ETAGMISMATCH`.
-   * @rejects SemanticReleaseError `EINVALIDTAG` or `ETAGMISMATCH`.
+   * @throws SemanticReleaseError `EINVALIDTAG` or `ETAGMISMATCH`.
    * @example
    * const release = await Release.plan(repository, [repository.tag('v1.2.3')], true);
    * await release.publish(context.logger);
