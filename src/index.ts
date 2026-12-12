@@ -123,7 +123,7 @@ export async function verifyConditions(
  * @example
  * await prepare({ skipGoModTidy: true }, context);
  */
-export async function prepare(
+export async function prepareRelease(
   pluginConfig: GomodPluginConfig,
   context: PrepareContext,
   runner: Runner = run,
@@ -222,4 +222,4 @@ export async function publish(
   logger.log('Tagged %d module(s) at v%s.', modules.length, version);
 }
 
-export default { verifyConditions, prepare, publish } as const;
+export default { verifyConditions, prepare: prepareRelease, publish } as const;
