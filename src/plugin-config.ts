@@ -26,21 +26,21 @@ export interface GomodPluginConfig extends Config {
    * go.mod file except the root-level one as a submodule.
    * @example ["assert/**\/go.mod", "env/**\/go.mod"]
    */
-  readonly modules?: string | readonly string[];
+  readonly modules?: string;
 
   /**
    * Skip running `go mod tidy` in each submodule directory after
    * pinning the require version. Useful when Go is not available in
    * the CI environment or for debugging. Defaults to false.
    */
-  readonly skipGoModTidy?: boolean;
+  readonly skipTidy?: boolean;
 
   /**
    * Push the created submodule tags to the remote origin after
    * creating them locally. Set to false to create tags locally only.
    * Defaults to true.
    */
-  readonly pushTags?: boolean;
+  readonly pushTags?: 'all' | 'none';
 }
 
 /**
@@ -86,13 +86,13 @@ export function resolveConfig(config: GomodPluginConfig): ResolvedConfig {
     skipGoModTidy: resolveFlag(
       'skipGoModTidy',
       'EINVALIDSKIPGOMODTIDY',
-      config.skipGoModTidy,
+      config.skipTidy,
       false,
     ),
     pushTags: resolveFlag(
       'pushTags',
       'EINVALIDPUSHTAGS',
-      config.pushTags,
+      config.pushTags !== 'none',
       true,
     ),
   };

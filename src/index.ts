@@ -23,7 +23,6 @@ import type {
 
 export type { GomodPluginConfig } from './plugin-config.js';
 export type {
-  AddChannelContext,
   AnalyzeCommitsContext,
   BaseContext,
   PrepareContext,
@@ -77,7 +76,7 @@ export async function verifyConditions(
   pluginConfig: GomodPluginConfig,
   context: VerifyConditionsContext,
   runner: Runner = run,
-): Promise<void> {
+): Promise<boolean> {
   const { logger } = context;
   const cwd = cwdOf(context);
   const config = resolveConfig(pluginConfig);
@@ -107,6 +106,7 @@ export async function verifyConditions(
   } else {
     logger.log('Found %d submodule(s).', submodules.length);
   }
+  return true;
 }
 
 /**
@@ -189,7 +189,6 @@ export async function prepare(
  * creates all submodule tags (e.g. `assert/cert/manager/vX.Y.Z`).
  * @param pluginConfig - The plugin configuration.
  * @param context - The semantic-release context.
- * @param runner - Program runner (injectable for testing).
  * @throws SemanticReleaseError `ETAGMISMATCH` or `EINVALIDTAG` when a tag is unusable.
  * @throws SemanticReleaseError `ETAGMISMATCH` or `EINVALIDTAG` when a tag is unusable,
  * or when git fails to create or push a tag.
@@ -199,7 +198,6 @@ export async function prepare(
 export async function publish(
   pluginConfig: GomodPluginConfig,
   context: PublishContext,
-  runner: Runner = run,
 ): Promise<void> {
   const {
     logger,
@@ -211,7 +209,7 @@ export async function publish(
   const submodules = await GoModule.discover(cwd, config.modules, QUIET);
   const modules = [GoModule.open(path.join(cwd, 'go.mod')), ...submodules];
   // Validate every tag before the first one is created or pushed.
-  const repository = GitRepository.open({ cwd, run: runner });
+  const repository = GitRepository.open({ cwd, run });
   const release = await Release.plan(
     repository,
     modules.map((module) => repository.tag(module.tagName(cwd, version))),

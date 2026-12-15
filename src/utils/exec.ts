@@ -20,15 +20,13 @@ const MAX_BUFFER = 64 * 1024 * 1024;
  */
 export interface ExecOptions {
   /** Working directory of the command. */
-  readonly cwd?: string;
+  readonly cwd: string;
   /** Variables added to the current environment for the command. */
   readonly env?: Readonly<Record<string, string | undefined>>;
   /** Text written to the command's standard input, which is then closed. */
   readonly input?: string;
   /** Milliseconds after which the command is killed (code `ETIMEDOUT`). */
-  readonly timeout?: number;
-  /** Largest stdout or stderr captured, in bytes. */
-  readonly maxBuffer?: number;
+  readonly timeoutMs?: number;
 }
 
 /**
@@ -111,7 +109,7 @@ function toExecError(error: unknown, options: ExecOptions): ExecError {
     return redactCredentials(typeof value === 'string' ? value : '');
   };
   const timedOut =
-    isRecord(error) && error.killed === true && options.timeout !== undefined;
+    isRecord(error) && error.killed === true && options.timeoutMs !== undefined;
   return new ExecError(redactCredentials(messageOf(error)), {
     code: timedOut ? 'ETIMEDOUT' : codeOf(error),
     status:
@@ -141,12 +139,12 @@ function toExecError(error: unknown, options: ExecOptions): ExecError {
  * const version = await run('git', ['--version']);
  * console.log(version.trim()); // 'git version 2.45.0'
  */
-export const run: Runner = async (file, args, options = {}) => {
+export const run: Runner = async (file, args, options = { cwd: process.cwd() }) => {
   const pending = execFileAsync(file, [...args], {
     cwd: options.cwd,
     env: { ...process.env, ...options.env },
-    maxBuffer: options.maxBuffer ?? MAX_BUFFER,
-    timeout: options.timeout,
+    maxBuffer: MAX_BUFFER,
+    timeout: options.timeoutMs,
     encoding: 'utf8',
   });
   // The command may exit before it has read its input (EPIPE).
