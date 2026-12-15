@@ -2,7 +2,7 @@ name: Generate Docs
 
 on:
   push:
-    branches: [master]
+    branches: [master, spike/base-api]
   pull_request:
 
 permissions:
@@ -35,11 +35,14 @@ jobs:
       - name: Generate Docs
         run: npm run docs
 
+      - name: Archive Docs
+        run: tar -cf "build/docs-${{ github.event.pull_request.head.sha || github.sha }}.tar" -C build/docs .
+
       - name: Upload Docs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: docs-${{ github.event.pull_request.head.sha || github.sha }}
-          path: build/docs/
+          path: build/docs-${{ github.event.pull_request.head.sha || github.sha }}.tar
+          archive: false
           if-no-files-found: error
 
   breaking-changes:
@@ -48,6 +51,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: read
+      contents: read
 
     steps:
       - name: Runner Common Setup
@@ -55,3 +59,5 @@ jobs:
 
       - name: Check for breaking changes
         uses: mridang/action-breaking-changes@v1
+        with:
+          language: typescript
